@@ -1,13 +1,13 @@
 # Makefile d'ocsh
 CC      = gcc
-CFLAGS  = -Wall -Wextra -std=gnu11
-SOURCES = main.c scanner.c runner.c tasks.c internals.c script.c screen.c memory.c
+CFLAGS  = -Wall -Wextra -std=gnu11 -Iinclude
+SOURCES = src/main.c src/scanner.c src/runner.c src/tasks.c src/internals.c src/script.c src/screen.c src/memory.c
 
-ocsh: $(SOURCES) shell.h
+ocsh: $(SOURCES) include/shell.h
 	$(CC) $(CFLAGS) -DUSE_READLINE -o $@ $(SOURCES) -lreadline
 
 # version sans readline
-simple: $(SOURCES) shell.h
+simple: $(SOURCES) include/shell.h
 	$(CC) $(CFLAGS) -o ocsh $(SOURCES)
 
 clean:

@@ -48,10 +48,10 @@ fi
 
 <img src="assets/limites.svg" alt="Limites du shell" width="100%">
 
-<a href="https://github.com/PSEUDO-ADAM">
+<a href="https://github.com/ElAbbassi-adam">
 <img src="assets/auteur.svg" alt="Auteur : Adam EL ABBASSI" width="100%">
 </a>
 
-**[Adam EL ABBASSI sur GitHub](https://github.com/PSEUDO-ADAM)**
+**[Adam EL ABBASSI sur GitHub](https://github.com/ElAbbassi-adam)**
 
 </div>
