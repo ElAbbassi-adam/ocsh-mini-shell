@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="468" viewBox="0 0 1000 468">
+<style>text{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}.e{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-190px);opacity:0}}.h{animation:heat 4s ease-in-out infinite}@keyframes heat{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.h{animation:none}.e{display:none}}</style>
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="repeat"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ffc14d"/><stop offset="1" stop-color="#ff3b30"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="360 0" dur="5s" repeatCount="indefinite"/></linearGradient><radialGradient id="f" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".4"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".11"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><clipPath id="k"><rect width="1000" height="468" rx="18"/></clipPath></defs><g clip-path="url(#k)">
+<rect width="1000" height="468" fill="#0f0807"/><rect class="h" width="1000" height="468" fill="url(#f)"/>
+<circle class="e" cx="647" cy="454" r="2.1" fill="#ffc14d" opacity="0" style="animation-duration:7.7s;animation-delay:-5.9s"/>
+<circle class="e" cx="954" cy="471" r="1.0" fill="#ff7a1a" opacity="0" style="animation-duration:7.0s;animation-delay:-2.0s"/>
+<circle class="e" cx="63" cy="448" r="1.2" fill="#ff7a1a" opacity="0" style="animation-duration:7.4s;animation-delay:-3.0s"/>
+<circle class="e" cx="114" cy="474" r="1.4" fill="#ffc14d" opacity="0" style="animation-duration:4.5s;animation-delay:-2.2s"/>
+<circle class="e" cx="948" cy="487" r="1.6" fill="#ff3b30" opacity="0" style="animation-duration:4.1s;animation-delay:-4.9s"/>
+<circle class="e" cx="139" cy="446" r="1.0" fill="#ff3b30" opacity="0" style="animation-duration:4.4s;animation-delay:-1.7s"/>
+<circle class="e" cx="179" cy="448" r="1.4" fill="#ff3b30" opacity="0" style="animation-duration:5.9s;animation-delay:-5.4s"/>
+<circle class="e" cx="219" cy="449" r="2.4" fill="#ffc14d" opacity="0" style="animation-duration:4.4s;animation-delay:-7.7s"/>
+<circle class="e" cx="402" cy="457" r="1.0" fill="#ff7a1a" opacity="0" style="animation-duration:4.2s;animation-delay:-1.2s"/>
+<circle class="e" cx="76" cy="459" r="1.5" fill="#ffc14d" opacity="0" style="animation-duration:6.1s;animation-delay:-4.8s"/>
+<circle class="e" cx="734" cy="459" r="1.1" fill="#ff7a1a" opacity="0" style="animation-duration:7.2s;animation-delay:-3.8s"/>
+<circle class="e" cx="333" cy="449" r="1.7" fill="#ffc14d" opacity="0" style="animation-duration:4.3s;animation-delay:-2.0s"/>
+<circle class="e" cx="971" cy="439" r="2.4" fill="#ff7a1a" opacity="0" style="animation-duration:7.3s;animation-delay:-0.1s"/>
+<circle class="e" cx="816" cy="464" r="1.5" fill="#ffc14d" opacity="0" style="animation-duration:7.3s;animation-delay:-3.6s"/>
+<circle class="e" cx="734" cy="449" r="1.9" fill="#ff3b30" opacity="0" style="animation-duration:4.0s;animation-delay:-2.0s"/>
+<circle class="e" cx="849" cy="467" r="1.5" fill="#ff7a1a" opacity="0" style="animation-duration:7.5s;animation-delay:-2.0s"/>
+<circle class="e" cx="483" cy="444" r="1.9" fill="#ff7a1a" opacity="0" style="animation-duration:7.4s;animation-delay:-0.3s"/>
+<circle class="e" cx="978" cy="443" r="1.3" fill="#ffc14d" opacity="0" style="animation-duration:6.2s;animation-delay:-7.3s"/>
+<circle class="e" cx="358" cy="455" r="2.4" fill="#ffc14d" opacity="0" style="animation-duration:3.9s;animation-delay:-5.5s"/>
+<circle class="e" cx="323" cy="449" r="2.2" fill="#ffc14d" opacity="0" style="animation-duration:4.2s;animation-delay:-5.5s"/>
+<circle class="e" cx="505" cy="448" r="2.1" fill="#ff3b30" opacity="0" style="animation-duration:7.9s;animation-delay:-4.3s"/>
+<circle class="e" cx="425" cy="440" r="1.4" fill="#ffc14d" opacity="0" style="animation-duration:5.0s;animation-delay:-2.0s"/>
+<circle class="e" cx="676" cy="464" r="1.2" fill="#ffc14d" opacity="0" style="animation-duration:3.6s;animation-delay:-3.9s"/>
+<circle class="e" cx="868" cy="451" r="1.2" fill="#ffc14d" opacity="0" style="animation-duration:6.0s;animation-delay:-1.1s"/>
+<circle class="e" cx="928" cy="488" r="1.6" fill="#ff3b30" opacity="0" style="animation-duration:5.5s;animation-delay:-1.2s"/>
+<circle class="e" cx="875" cy="464" r="1.4" fill="#ff7a1a" opacity="0" style="animation-duration:7.6s;animation-delay:-5.0s"/>
+<text x="40" y="66" font-size="40" font-weight="bold" fill="url(#t)">Architecture</text><text x="960" y="66" font-size="40" font-weight="bold" fill="#ff7a1a" fill-opacity=".28" text-anchor="end">05</text><rect x="40" y="84" width="220" height="3" fill="url(#t)"/>
+<rect x="40" y="112" width="920" height="332" rx="12" fill="#0a0504" fill-opacity=".93" stroke="#ff7a1a" stroke-opacity=".45"/><rect x="40" y="112" width="920" height="332" rx="12" fill="none" stroke="#ffc14d" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/></rect><circle cx="64" cy="136" r="6" fill="#ff3b30"/><circle cx="84" cy="136" r="6" fill="#ff7a1a"/><circle cx="104" cy="136" r="6" fill="#ffc14d"/>
+<rect x="58" y="149" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="0.0s" repeatCount="indefinite"/></rect>
+<text x="70" y="170" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">├─ </tspan></text>
+<text x="112" y="170" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">main.c</tspan></text>
+<text x="290" y="170" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">démarrage, .ocshrc, boucle de lecture</tspan></text>
+<rect x="58" y="180" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="0.8s" repeatCount="indefinite"/></rect>
+<text x="70" y="201" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">├─ </tspan></text>
+<text x="112" y="201" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">script.c</tspan></text>
+<text x="290" y="201" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">if, while, for</tspan></text>
+<rect x="58" y="211" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="1.6s" repeatCount="indefinite"/></rect>
+<text x="70" y="232" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">├─ </tspan></text>
+<text x="112" y="232" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">scanner.c</tspan></text>
+<text x="290" y="232" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">jetons, variables, substitutions</tspan></text>
+<rect x="58" y="242" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="2.4000000000000004s" repeatCount="indefinite"/></rect>
+<text x="70" y="263" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">├─ </tspan></text>
+<text x="112" y="263" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">runner.c</tspan></text>
+<text x="290" y="263" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">alias, redirections, pipes, fork et exec</tspan></text>
+<rect x="58" y="273" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="3.2s" repeatCount="indefinite"/></rect>
+<text x="70" y="294" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">├─ </tspan></text>
+<text x="112" y="294" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">tasks.c</tspan></text>
+<text x="290" y="294" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">SIGCHLD, jobs, fg, bg</tspan></text>
+<rect x="58" y="304" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="4.0s" repeatCount="indefinite"/></rect>
+<text x="70" y="325" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">├─ </tspan></text>
+<text x="112" y="325" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">internals.c</tspan></text>
+<text x="290" y="325" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">commandes internes</tspan></text>
+<rect x="58" y="335" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="4.800000000000001s" repeatCount="indefinite"/></rect>
+<text x="70" y="356" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">├─ </tspan></text>
+<text x="112" y="356" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">screen.c</tspan></text>
+<text x="290" y="356" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">couleurs, aide, invite, complétion</tspan></text>
+<rect x="58" y="366" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="5.6000000000000005s" repeatCount="indefinite"/></rect>
+<text x="70" y="387" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">├─ </tspan></text>
+<text x="112" y="387" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">memory.c</tspan></text>
+<text x="290" y="387" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">variables et texte extensible</tspan></text>
+<rect x="58" y="397" width="884" height="30" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.2;0;0" keyTimes="0;.07;.16;1" dur="7.2s" begin="6.4s" repeatCount="indefinite"/></rect>
+<text x="70" y="418" font-size="17" xml:space="preserve" ><tspan fill="#ff7a1a">└─ </tspan></text>
+<text x="112" y="418" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">shell.h</tspan></text>
+<text x="290" y="418" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">types et prototypes</tspan></text>
+<rect y="84" width="60" height="3" fill="#fff1e6" opacity=".8"><animate attributeName="x" values="40;200;40" dur="3s" repeatCount="indefinite"/></rect>
+</g></svg>

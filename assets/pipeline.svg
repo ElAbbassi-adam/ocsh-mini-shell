@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280">
+<style>text{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}.e{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-190px);opacity:0}}.h{animation:heat 4s ease-in-out infinite}@keyframes heat{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.h{animation:none}.e{display:none}}</style>
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="repeat"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ffc14d"/><stop offset="1" stop-color="#ff3b30"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="360 0" dur="5s" repeatCount="indefinite"/></linearGradient><radialGradient id="f" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".4"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".11"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><clipPath id="k"><rect width="1000" height="280" rx="18"/></clipPath></defs><g clip-path="url(#k)">
+<rect width="1000" height="280" fill="#0f0807"/><rect class="h" width="1000" height="280" fill="url(#f)"/>
+<circle class="e" cx="251" cy="269" r="1.2" fill="#ff7a1a" opacity="0" style="animation-duration:5.7s;animation-delay:-0.7s"/>
+<circle class="e" cx="30" cy="275" r="1.8" fill="#ff7a1a" opacity="0" style="animation-duration:7.1s;animation-delay:-6.1s"/>
+<circle class="e" cx="237" cy="283" r="1.8" fill="#ff7a1a" opacity="0" style="animation-duration:7.0s;animation-delay:-6.6s"/>
+<circle class="e" cx="278" cy="263" r="2.4" fill="#ff3b30" opacity="0" style="animation-duration:7.2s;animation-delay:-6.5s"/>
+<circle class="e" cx="829" cy="267" r="1.3" fill="#ff7a1a" opacity="0" style="animation-duration:4.8s;animation-delay:-6.9s"/>
+<circle class="e" cx="885" cy="273" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:5.0s;animation-delay:-3.1s"/>
+<circle class="e" cx="264" cy="261" r="1.4" fill="#ff7a1a" opacity="0" style="animation-duration:3.9s;animation-delay:-7.5s"/>
+<circle class="e" cx="896" cy="285" r="2.3" fill="#ff3b30" opacity="0" style="animation-duration:7.6s;animation-delay:-4.6s"/>
+<circle class="e" cx="913" cy="269" r="2.3" fill="#ffc14d" opacity="0" style="animation-duration:4.4s;animation-delay:-3.4s"/>
+<circle class="e" cx="305" cy="277" r="1.7" fill="#ff3b30" opacity="0" style="animation-duration:4.9s;animation-delay:-6.5s"/>
+<circle class="e" cx="54" cy="255" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:8.0s;animation-delay:-4.2s"/>
+<circle class="e" cx="673" cy="280" r="2.1" fill="#ff3b30" opacity="0" style="animation-duration:8.0s;animation-delay:-1.6s"/>
+<circle class="e" cx="432" cy="262" r="2.0" fill="#ff7a1a" opacity="0" style="animation-duration:4.7s;animation-delay:-2.8s"/>
+<circle class="e" cx="774" cy="287" r="1.5" fill="#ffc14d" opacity="0" style="animation-duration:4.4s;animation-delay:-2.6s"/>
+<circle class="e" cx="869" cy="253" r="2.1" fill="#ff7a1a" opacity="0" style="animation-duration:6.9s;animation-delay:-4.9s"/>
+<circle class="e" cx="253" cy="257" r="1.5" fill="#ff3b30" opacity="0" style="animation-duration:4.8s;animation-delay:-0.2s"/>
+<circle class="e" cx="375" cy="294" r="1.1" fill="#ff7a1a" opacity="0" style="animation-duration:6.8s;animation-delay:-7.7s"/>
+<circle class="e" cx="28" cy="270" r="1.4" fill="#ff3b30" opacity="0" style="animation-duration:7.0s;animation-delay:-3.3s"/>
+<circle class="e" cx="975" cy="289" r="2.0" fill="#ff3b30" opacity="0" style="animation-duration:4.8s;animation-delay:-1.5s"/>
+<circle class="e" cx="464" cy="268" r="1.2" fill="#ff7a1a" opacity="0" style="animation-duration:6.2s;animation-delay:-1.3s"/>
+<circle class="e" cx="596" cy="250" r="1.5" fill="#ff7a1a" opacity="0" style="animation-duration:4.3s;animation-delay:-6.3s"/>
+<circle class="e" cx="381" cy="268" r="1.9" fill="#ff7a1a" opacity="0" style="animation-duration:7.9s;animation-delay:-3.4s"/>
+<circle class="e" cx="222" cy="257" r="1.1" fill="#ff3b30" opacity="0" style="animation-duration:6.8s;animation-delay:-4.8s"/>
+<circle class="e" cx="163" cy="288" r="1.1" fill="#ff7a1a" opacity="0" style="animation-duration:6.1s;animation-delay:-2.6s"/>
+<circle class="e" cx="46" cy="257" r="2.3" fill="#ff7a1a" opacity="0" style="animation-duration:7.0s;animation-delay:-3.3s"/>
+<circle class="e" cx="215" cy="280" r="1.3" fill="#ff7a1a" opacity="0" style="animation-duration:5.3s;animation-delay:-0.3s"/>
+<text x="40" y="66" font-size="40" font-weight="bold" fill="url(#t)">Sous le capot</text><text x="960" y="66" font-size="40" font-weight="bold" fill="#ff7a1a" fill-opacity=".28" text-anchor="end">04</text><rect x="40" y="84" width="220" height="3" fill="url(#t)"/>
+<text x="500" y="122" font-size="18" xml:space="preserve" text-anchor="middle"><tspan fill="#fff1e6">show f.txt -&gt; wc -l</tspan></text>
+<rect x="50" y="140" width="230" height="86" rx="12" fill="#1d0e0a" stroke="#ff3b30" stroke-width="2"/><text x="165" y="178" font-size="20" font-weight="bold" fill="#ff3b30" text-anchor="middle">cat f.txt</text><text x="165" y="206" font-size="13" fill="#a1847a" text-anchor="middle">fils 1 : fork + execvp</text>
+<rect x="720" y="140" width="230" height="86" rx="12" fill="#1d0e0a" stroke="#ffc14d" stroke-width="2"/><text x="835" y="178" font-size="20" font-weight="bold" fill="#ffc14d" text-anchor="middle">wc -l</text><text x="835" y="206" font-size="13" fill="#a1847a" text-anchor="middle">fils 2 : fork + execvp</text>
+<path d="M280 183H390M610 183H720" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="390" y="163" width="220" height="40" rx="20" fill="#1d0e0a" stroke="#ff7a1a" stroke-width="2"/>
+<circle r="5" cy="183" cx="285" fill="#ff3b30"><animate attributeName="cx" from="285" to="715" dur="2.5s" begin="-0.0s" repeatCount="indefinite"/></circle>
+<circle r="5" cy="183" cx="285" fill="#ff7a1a"><animate attributeName="cx" from="285" to="715" dur="2.5s" begin="-0.5s" repeatCount="indefinite"/></circle>
+<circle r="5" cy="183" cx="285" fill="#ffc14d"><animate attributeName="cx" from="285" to="715" dur="2.5s" begin="-1.0s" repeatCount="indefinite"/></circle>
+<circle r="5" cy="183" cx="285" fill="#ff3b30"><animate attributeName="cx" from="285" to="715" dur="2.5s" begin="-1.5s" repeatCount="indefinite"/></circle>
+<circle r="5" cy="183" cx="285" fill="#ff7a1a"><animate attributeName="cx" from="285" to="715" dur="2.5s" begin="-2.0s" repeatCount="indefinite"/></circle>
+<text x="500" y="154" font-size="14" xml:space="preserve" text-anchor="middle"><tspan fill="#ff7a1a">pipe() dans le noyau</tspan></text>
+<text x="335" y="250" font-size="13" xml:space="preserve" text-anchor="middle"><tspan fill="#fff1e6">dup2(écriture, 1)</tspan></text>
+<text x="665" y="250" font-size="13" xml:space="preserve" text-anchor="middle"><tspan fill="#fff1e6">dup2(lecture, 0)</tspan></text>
+<rect y="84" width="60" height="3" fill="#fff1e6" opacity=".8"><animate attributeName="x" values="40;200;40" dur="3s" repeatCount="indefinite"/></rect>
+</g></svg>

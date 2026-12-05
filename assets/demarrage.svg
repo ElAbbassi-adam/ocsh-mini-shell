@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="418" viewBox="0 0 1000 418">
+<style>text{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}.e{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-190px);opacity:0}}.h{animation:heat 4s ease-in-out infinite}@keyframes heat{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.h{animation:none}.e{display:none}}</style>
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="repeat"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ffc14d"/><stop offset="1" stop-color="#ff3b30"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="360 0" dur="5s" repeatCount="indefinite"/></linearGradient><radialGradient id="f" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".4"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".11"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><clipPath id="k"><rect width="1000" height="418" rx="18"/></clipPath></defs><g clip-path="url(#k)">
+<rect width="1000" height="418" fill="#0f0807"/><rect class="h" width="1000" height="418" fill="url(#f)"/>
+<circle class="e" cx="147" cy="424" r="2.3" fill="#ff3b30" opacity="0" style="animation-duration:4.6s;animation-delay:-4.0s"/>
+<circle class="e" cx="470" cy="418" r="2.0" fill="#ff3b30" opacity="0" style="animation-duration:3.9s;animation-delay:-0.2s"/>
+<circle class="e" cx="865" cy="412" r="1.6" fill="#ff3b30" opacity="0" style="animation-duration:6.6s;animation-delay:-2.1s"/>
+<circle class="e" cx="831" cy="402" r="1.9" fill="#ff3b30" opacity="0" style="animation-duration:7.6s;animation-delay:-0.2s"/>
+<circle class="e" cx="36" cy="429" r="1.8" fill="#ff7a1a" opacity="0" style="animation-duration:6.6s;animation-delay:-7.8s"/>
+<circle class="e" cx="753" cy="389" r="1.8" fill="#ff7a1a" opacity="0" style="animation-duration:7.7s;animation-delay:-4.4s"/>
+<circle class="e" cx="363" cy="402" r="2.0" fill="#ff7a1a" opacity="0" style="animation-duration:7.8s;animation-delay:-7.4s"/>
+<circle class="e" cx="436" cy="423" r="2.4" fill="#ff3b30" opacity="0" style="animation-duration:4.3s;animation-delay:-7.9s"/>
+<circle class="e" cx="890" cy="406" r="1.2" fill="#ff7a1a" opacity="0" style="animation-duration:7.5s;animation-delay:-7.8s"/>
+<circle class="e" cx="522" cy="415" r="1.8" fill="#ffc14d" opacity="0" style="animation-duration:4.4s;animation-delay:-2.3s"/>
+<circle class="e" cx="913" cy="419" r="2.3" fill="#ffc14d" opacity="0" style="animation-duration:5.3s;animation-delay:-6.8s"/>
+<circle class="e" cx="501" cy="403" r="2.1" fill="#ff7a1a" opacity="0" style="animation-duration:5.4s;animation-delay:-1.4s"/>
+<circle class="e" cx="571" cy="432" r="2.2" fill="#ffc14d" opacity="0" style="animation-duration:5.2s;animation-delay:-3.5s"/>
+<circle class="e" cx="530" cy="394" r="2.2" fill="#ffc14d" opacity="0" style="animation-duration:7.3s;animation-delay:-3.0s"/>
+<circle class="e" cx="760" cy="389" r="1.7" fill="#ff7a1a" opacity="0" style="animation-duration:6.7s;animation-delay:-7.9s"/>
+<circle class="e" cx="617" cy="425" r="1.6" fill="#ff3b30" opacity="0" style="animation-duration:4.3s;animation-delay:-1.8s"/>
+<circle class="e" cx="22" cy="437" r="1.3" fill="#ffc14d" opacity="0" style="animation-duration:4.5s;animation-delay:-4.1s"/>
+<circle class="e" cx="985" cy="424" r="1.5" fill="#ff7a1a" opacity="0" style="animation-duration:6.5s;animation-delay:-4.9s"/>
+<circle class="e" cx="756" cy="388" r="1.6" fill="#ffc14d" opacity="0" style="animation-duration:5.8s;animation-delay:-1.0s"/>
+<circle class="e" cx="806" cy="423" r="1.3" fill="#ff3b30" opacity="0" style="animation-duration:5.7s;animation-delay:-2.9s"/>
+<circle class="e" cx="577" cy="400" r="2.4" fill="#ff7a1a" opacity="0" style="animation-duration:5.7s;animation-delay:-2.9s"/>
+<circle class="e" cx="364" cy="388" r="1.8" fill="#ffc14d" opacity="0" style="animation-duration:7.0s;animation-delay:-2.6s"/>
+<circle class="e" cx="624" cy="389" r="2.2" fill="#ffc14d" opacity="0" style="animation-duration:4.3s;animation-delay:-4.7s"/>
+<circle class="e" cx="891" cy="393" r="2.2" fill="#ff7a1a" opacity="0" style="animation-duration:3.6s;animation-delay:-7.5s"/>
+<circle class="e" cx="82" cy="393" r="2.3" fill="#ff7a1a" opacity="0" style="animation-duration:3.6s;animation-delay:-6.0s"/>
+<circle class="e" cx="265" cy="405" r="1.2" fill="#ffc14d" opacity="0" style="animation-duration:4.3s;animation-delay:-2.3s"/>
+<text x="40" y="66" font-size="40" font-weight="bold" fill="url(#t)">Démarrage</text><text x="960" y="66" font-size="40" font-weight="bold" fill="#ff7a1a" fill-opacity=".28" text-anchor="end">01</text><rect x="40" y="84" width="220" height="3" fill="url(#t)"/>
+<rect x="40" y="112" width="920" height="250" rx="12" fill="#0a0504" fill-opacity=".93" stroke="#ff7a1a" stroke-opacity=".45"/><rect x="40" y="112" width="920" height="250" rx="12" fill="none" stroke="#ffc14d" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/></rect><circle cx="64" cy="136" r="6" fill="#ff3b30"/><circle cx="84" cy="136" r="6" fill="#ff7a1a"/><circle cx="104" cy="136" r="6" fill="#ffc14d"/>
+<text x="70" y="176" font-size="17" xml:space="preserve" ><tspan fill="#a1847a"># prérequis (Ubuntu / WSL)</tspan></text>
+<text x="70" y="203" font-size="17" xml:space="preserve" ><tspan fill="#ff3b30">$ </tspan><tspan fill="#fff1e6">sudo apt install build-essential libreadline-dev</tspan></text>
+<text x="70" y="230" font-size="17" xml:space="preserve" ><tspan fill="#a1847a"># compiler : version complète (historique, complétion)</tspan></text>
+<text x="70" y="257" font-size="17" xml:space="preserve" ><tspan fill="#ff3b30">$ </tspan><tspan fill="#fff1e6">make</tspan></text>
+<text x="70" y="284" font-size="17" xml:space="preserve" ><tspan fill="#a1847a"># lancer : mode interactif ou mode script</tspan></text>
+<text x="70" y="311" font-size="17" xml:space="preserve" ><tspan fill="#ff3b30">$ </tspan><tspan fill="#fff1e6">./ocsh</tspan></text>
+<text x="70" y="338" font-size="17" xml:space="preserve" ><tspan fill="#ff3b30">$ </tspan><tspan fill="#fff1e6">./ocsh script.ocsh</tspan></text>
+<text x="40" y="394" font-size="15" xml:space="preserve" ><tspan fill="#ff7a1a">make simple</tspan><tspan fill="#a1847a">  sans readline      </tspan><tspan fill="#ff7a1a">make clean</tspan><tspan fill="#a1847a">  supprime l'exécutable</tspan></text>
+<rect y="84" width="60" height="3" fill="#fff1e6" opacity=".8"><animate attributeName="x" values="40;200;40" dur="3s" repeatCount="indefinite"/></rect>
+</g></svg>

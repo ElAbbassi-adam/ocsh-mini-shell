@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="468" viewBox="0 0 1000 468">
+<style>text{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}.e{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-190px);opacity:0}}.h{animation:heat 4s ease-in-out infinite}@keyframes heat{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.h{animation:none}.e{display:none}}</style>
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="repeat"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ffc14d"/><stop offset="1" stop-color="#ff3b30"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="360 0" dur="5s" repeatCount="indefinite"/></linearGradient><radialGradient id="f" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".4"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".11"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><clipPath id="k"><rect width="1000" height="468" rx="18"/></clipPath></defs><g clip-path="url(#k)">
+<rect width="1000" height="468" fill="#0f0807"/><rect class="h" width="1000" height="468" fill="url(#f)"/>
+<circle class="e" cx="988" cy="441" r="1.1" fill="#ff7a1a" opacity="0" style="animation-duration:7.3s;animation-delay:-5.9s"/>
+<circle class="e" cx="695" cy="457" r="1.4" fill="#ff3b30" opacity="0" style="animation-duration:6.2s;animation-delay:-4.6s"/>
+<circle class="e" cx="172" cy="465" r="2.0" fill="#ffc14d" opacity="0" style="animation-duration:7.4s;animation-delay:-4.1s"/>
+<circle class="e" cx="390" cy="472" r="2.4" fill="#ffc14d" opacity="0" style="animation-duration:4.7s;animation-delay:-0.3s"/>
+<circle class="e" cx="38" cy="461" r="1.7" fill="#ff7a1a" opacity="0" style="animation-duration:7.6s;animation-delay:-3.4s"/>
+<circle class="e" cx="915" cy="471" r="1.2" fill="#ff3b30" opacity="0" style="animation-duration:4.6s;animation-delay:-0.2s"/>
+<circle class="e" cx="342" cy="449" r="1.2" fill="#ffc14d" opacity="0" style="animation-duration:5.1s;animation-delay:-4.1s"/>
+<circle class="e" cx="583" cy="449" r="2.5" fill="#ff7a1a" opacity="0" style="animation-duration:7.1s;animation-delay:-5.9s"/>
+<circle class="e" cx="938" cy="486" r="1.5" fill="#ffc14d" opacity="0" style="animation-duration:5.1s;animation-delay:-7.8s"/>
+<circle class="e" cx="466" cy="448" r="2.4" fill="#ff7a1a" opacity="0" style="animation-duration:6.7s;animation-delay:-3.7s"/>
+<circle class="e" cx="553" cy="453" r="1.7" fill="#ff7a1a" opacity="0" style="animation-duration:5.8s;animation-delay:-6.7s"/>
+<circle class="e" cx="372" cy="480" r="2.3" fill="#ff7a1a" opacity="0" style="animation-duration:5.1s;animation-delay:-5.8s"/>
+<circle class="e" cx="580" cy="484" r="1.7" fill="#ffc14d" opacity="0" style="animation-duration:4.5s;animation-delay:-2.6s"/>
+<circle class="e" cx="726" cy="448" r="2.3" fill="#ffc14d" opacity="0" style="animation-duration:4.7s;animation-delay:-7.3s"/>
+<circle class="e" cx="326" cy="457" r="2.4" fill="#ffc14d" opacity="0" style="animation-duration:7.2s;animation-delay:-4.5s"/>
+<circle class="e" cx="529" cy="479" r="1.9" fill="#ff7a1a" opacity="0" style="animation-duration:4.9s;animation-delay:-1.7s"/>
+<circle class="e" cx="534" cy="461" r="2.4" fill="#ffc14d" opacity="0" style="animation-duration:7.5s;animation-delay:-6.3s"/>
+<circle class="e" cx="359" cy="484" r="1.0" fill="#ff3b30" opacity="0" style="animation-duration:8.0s;animation-delay:-0.8s"/>
+<circle class="e" cx="598" cy="479" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:4.5s;animation-delay:-7.0s"/>
+<circle class="e" cx="118" cy="486" r="1.8" fill="#ff7a1a" opacity="0" style="animation-duration:4.6s;animation-delay:-1.7s"/>
+<circle class="e" cx="911" cy="441" r="1.6" fill="#ffc14d" opacity="0" style="animation-duration:6.9s;animation-delay:-0.5s"/>
+<circle class="e" cx="378" cy="449" r="1.4" fill="#ff3b30" opacity="0" style="animation-duration:3.9s;animation-delay:-7.6s"/>
+<circle class="e" cx="35" cy="440" r="2.1" fill="#ff3b30" opacity="0" style="animation-duration:5.2s;animation-delay:-1.0s"/>
+<circle class="e" cx="968" cy="448" r="2.1" fill="#ffc14d" opacity="0" style="animation-duration:6.6s;animation-delay:-3.1s"/>
+<circle class="e" cx="54" cy="488" r="2.5" fill="#ff3b30" opacity="0" style="animation-duration:7.9s;animation-delay:-0.0s"/>
+<circle class="e" cx="970" cy="477" r="1.9" fill="#ffc14d" opacity="0" style="animation-duration:4.0s;animation-delay:-2.7s"/>
+<text x="40" y="66" font-size="40" font-weight="bold" fill="url(#t)">Commandes</text><text x="960" y="66" font-size="40" font-weight="bold" fill="#ff7a1a" fill-opacity=".28" text-anchor="end">02</text><rect x="40" y="84" width="220" height="3" fill="url(#t)"/>
+<rect x="40" y="112" width="450" height="300" rx="12" fill="#0a0504" fill-opacity=".93" stroke="#ff7a1a" stroke-opacity=".45"/><rect x="40" y="112" width="450" height="300" rx="12" fill="none" stroke="#ffc14d" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/></rect>
+<text x="68" y="146" font-size="15" xml:space="preserve" ><tspan fill="#ff7a1a">ocsh</tspan></text>
+<text x="290" y="146" font-size="15" xml:space="preserve" ><tspan fill="#a1847a">bash</tspan></text>
+<path d="M60 160H470" stroke="#ff7a1a" stroke-opacity=".35"/>
+<rect x="54" y="170" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="0.0s" repeatCount="indefinite"/></rect>
+<text x="68" y="192" font-size="18" xml:space="preserve" ><tspan fill="#ff3b30">go</tspan></text>
+<text x="230" y="192" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="290" y="192" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">cd</tspan></text>
+<rect x="54" y="202" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="0.8s" repeatCount="indefinite"/></rect>
+<text x="68" y="224" font-size="18" xml:space="preserve" ><tspan fill="#ffc14d">quit</tspan></text>
+<text x="230" y="224" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="290" y="224" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">exit</tspan></text>
+<rect x="54" y="234" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="1.6s" repeatCount="indefinite"/></rect>
+<text x="68" y="256" font-size="18" xml:space="preserve" ><tspan fill="#ff3b30">path</tspan></text>
+<text x="230" y="256" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="290" y="256" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">pwd</tspan></text>
+<rect x="54" y="266" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="2.4000000000000004s" repeatCount="indefinite"/></rect>
+<text x="68" y="288" font-size="18" xml:space="preserve" ><tspan fill="#ffc14d">say</tspan></text>
+<text x="230" y="288" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="290" y="288" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">echo</tspan></text>
+<rect x="54" y="298" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="3.2s" repeatCount="indefinite"/></rect>
+<text x="68" y="320" font-size="18" xml:space="preserve" ><tspan fill="#ff3b30">info</tspan></text>
+<text x="230" y="320" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="290" y="320" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">help</tspan></text>
+<rect x="54" y="330" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="4.0s" repeatCount="indefinite"/></rect>
+<text x="68" y="352" font-size="18" xml:space="preserve" ><tspan fill="#ffc14d">past</tspan></text>
+<text x="230" y="352" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="290" y="352" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">history</tspan></text>
+<rect x="54" y="362" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="4.800000000000001s" repeatCount="indefinite"/></rect>
+<text x="68" y="384" font-size="18" xml:space="preserve" ><tspan fill="#ff3b30">-&gt;</tspan></text>
+<text x="230" y="384" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="290" y="384" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">| (pipe)</tspan></text>
+<rect x="510" y="112" width="450" height="300" rx="12" fill="#0a0504" fill-opacity=".93" stroke="#ff7a1a" stroke-opacity=".45"/><rect x="510" y="112" width="450" height="300" rx="12" fill="none" stroke="#ffc14d" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/></rect>
+<text x="538" y="146" font-size="15" xml:space="preserve" ><tspan fill="#ff7a1a">ocsh</tspan></text>
+<text x="760" y="146" font-size="15" xml:space="preserve" ><tspan fill="#a1847a">bash</tspan></text>
+<path d="M530 160H940" stroke="#ff7a1a" stroke-opacity=".35"/>
+<rect x="524" y="170" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="0.4s" repeatCount="indefinite"/></rect>
+<text x="538" y="192" font-size="18" xml:space="preserve" ><tspan fill="#ff3b30">list</tspan></text>
+<text x="700" y="192" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="760" y="192" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">ls</tspan></text>
+<rect x="524" y="202" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="1.2000000000000002s" repeatCount="indefinite"/></rect>
+<text x="538" y="224" font-size="18" xml:space="preserve" ><tspan fill="#ffc14d">show</tspan></text>
+<text x="700" y="224" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="760" y="224" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">cat</tspan></text>
+<rect x="524" y="234" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="2.0s" repeatCount="indefinite"/></rect>
+<text x="538" y="256" font-size="18" xml:space="preserve" ><tspan fill="#ff3b30">copy</tspan></text>
+<text x="700" y="256" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="760" y="256" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">cp</tspan></text>
+<rect x="524" y="266" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="2.8000000000000003s" repeatCount="indefinite"/></rect>
+<text x="538" y="288" font-size="18" xml:space="preserve" ><tspan fill="#ffc14d">move</tspan></text>
+<text x="700" y="288" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="760" y="288" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">mv</tspan></text>
+<rect x="524" y="298" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="3.6s" repeatCount="indefinite"/></rect>
+<text x="538" y="320" font-size="18" xml:space="preserve" ><tspan fill="#ff3b30">del</tspan></text>
+<text x="700" y="320" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="760" y="320" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">rm</tspan></text>
+<rect x="524" y="330" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="4.4s" repeatCount="indefinite"/></rect>
+<text x="538" y="352" font-size="18" xml:space="preserve" ><tspan fill="#ffc14d">newdir</tspan></text>
+<text x="700" y="352" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="760" y="352" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">mkdir</tspan></text>
+<rect x="524" y="362" width="422" height="31" rx="6" fill="#ff7a1a" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.2;1" dur="5.6s" begin="5.200000000000001s" repeatCount="indefinite"/></rect>
+<text x="538" y="384" font-size="18" xml:space="preserve" ><tspan fill="#ff3b30">newfile</tspan></text>
+<text x="700" y="384" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">→</tspan></text>
+<text x="760" y="384" font-size="17" xml:space="preserve" ><tspan fill="#fff1e6">touch</tspan></text>
+<text x="40" y="444" font-size="16" xml:space="preserve" ><tspan fill="#a1847a">et aussi : </tspan><tspan fill="#ffc14d">osinfo  export  jobs  fg  bg</tspan></text>
+<rect y="84" width="60" height="3" fill="#fff1e6" opacity=".8"><animate attributeName="x" values="40;200;40" dur="3s" repeatCount="indefinite"/></rect>
+</g></svg>

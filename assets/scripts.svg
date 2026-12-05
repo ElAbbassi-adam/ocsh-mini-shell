@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476">
+<style>text{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}.e{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-190px);opacity:0}}.h{animation:heat 4s ease-in-out infinite}@keyframes heat{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.h{animation:none}.e{display:none}}</style>
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="repeat"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ffc14d"/><stop offset="1" stop-color="#ff3b30"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="360 0" dur="5s" repeatCount="indefinite"/></linearGradient><radialGradient id="f" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".4"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".11"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><clipPath id="k"><rect width="1000" height="476" rx="18"/></clipPath></defs><g clip-path="url(#k)">
+<rect width="1000" height="476" fill="#0f0807"/><rect class="h" width="1000" height="476" fill="url(#f)"/>
+<circle class="e" cx="341" cy="455" r="1.6" fill="#ff3b30" opacity="0" style="animation-duration:3.8s;animation-delay:-4.3s"/>
+<circle class="e" cx="384" cy="483" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:4.5s;animation-delay:-0.7s"/>
+<circle class="e" cx="438" cy="450" r="1.4" fill="#ffc14d" opacity="0" style="animation-duration:5.4s;animation-delay:-6.6s"/>
+<circle class="e" cx="136" cy="460" r="1.9" fill="#ffc14d" opacity="0" style="animation-duration:7.8s;animation-delay:-4.6s"/>
+<circle class="e" cx="416" cy="449" r="2.5" fill="#ff3b30" opacity="0" style="animation-duration:6.0s;animation-delay:-1.1s"/>
+<circle class="e" cx="439" cy="455" r="1.8" fill="#ffc14d" opacity="0" style="animation-duration:4.9s;animation-delay:-6.5s"/>
+<circle class="e" cx="195" cy="452" r="1.9" fill="#ffc14d" opacity="0" style="animation-duration:4.3s;animation-delay:-0.8s"/>
+<circle class="e" cx="739" cy="450" r="1.8" fill="#ffc14d" opacity="0" style="animation-duration:4.4s;animation-delay:-5.4s"/>
+<circle class="e" cx="447" cy="495" r="1.5" fill="#ffc14d" opacity="0" style="animation-duration:7.7s;animation-delay:-2.9s"/>
+<circle class="e" cx="264" cy="496" r="1.3" fill="#ff3b30" opacity="0" style="animation-duration:3.9s;animation-delay:-2.4s"/>
+<circle class="e" cx="516" cy="467" r="2.1" fill="#ff7a1a" opacity="0" style="animation-duration:6.2s;animation-delay:-0.6s"/>
+<circle class="e" cx="534" cy="472" r="1.2" fill="#ff7a1a" opacity="0" style="animation-duration:4.2s;animation-delay:-3.9s"/>
+<circle class="e" cx="50" cy="488" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:6.1s;animation-delay:-7.0s"/>
+<circle class="e" cx="331" cy="467" r="2.0" fill="#ffc14d" opacity="0" style="animation-duration:5.7s;animation-delay:-6.4s"/>
+<circle class="e" cx="80" cy="451" r="2.4" fill="#ff7a1a" opacity="0" style="animation-duration:6.6s;animation-delay:-0.5s"/>
+<circle class="e" cx="758" cy="490" r="1.5" fill="#ffc14d" opacity="0" style="animation-duration:8.0s;animation-delay:-6.6s"/>
+<circle class="e" cx="301" cy="491" r="1.6" fill="#ffc14d" opacity="0" style="animation-duration:5.1s;animation-delay:-7.5s"/>
+<circle class="e" cx="373" cy="456" r="1.9" fill="#ff7a1a" opacity="0" style="animation-duration:3.8s;animation-delay:-6.1s"/>
+<circle class="e" cx="142" cy="493" r="1.4" fill="#ff7a1a" opacity="0" style="animation-duration:7.6s;animation-delay:-4.0s"/>
+<circle class="e" cx="180" cy="474" r="1.6" fill="#ff7a1a" opacity="0" style="animation-duration:7.5s;animation-delay:-6.6s"/>
+<circle class="e" cx="894" cy="481" r="1.4" fill="#ff7a1a" opacity="0" style="animation-duration:7.9s;animation-delay:-5.5s"/>
+<circle class="e" cx="399" cy="460" r="1.2" fill="#ff3b30" opacity="0" style="animation-duration:4.2s;animation-delay:-5.3s"/>
+<circle class="e" cx="22" cy="477" r="2.2" fill="#ff3b30" opacity="0" style="animation-duration:4.7s;animation-delay:-0.0s"/>
+<circle class="e" cx="439" cy="480" r="1.6" fill="#ffc14d" opacity="0" style="animation-duration:4.9s;animation-delay:-1.0s"/>
+<circle class="e" cx="889" cy="478" r="2.4" fill="#ffc14d" opacity="0" style="animation-duration:6.5s;animation-delay:-0.4s"/>
+<circle class="e" cx="931" cy="495" r="2.4" fill="#ffc14d" opacity="0" style="animation-duration:7.1s;animation-delay:-3.1s"/>
+<text x="40" y="66" font-size="40" font-weight="bold" fill="url(#t)">Scripts</text><text x="960" y="66" font-size="40" font-weight="bold" fill="#ff7a1a" fill-opacity=".28" text-anchor="end">07</text><rect x="40" y="84" width="220" height="3" fill="url(#t)"/>
+<rect x="40" y="112" width="920" height="340" rx="12" fill="#0a0504" fill-opacity=".93" stroke="#ff7a1a" stroke-opacity=".45"/><rect x="40" y="112" width="920" height="340" rx="12" fill="none" stroke="#ffc14d" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/></rect><circle cx="64" cy="136" r="6" fill="#ff3b30"/><circle cx="84" cy="136" r="6" fill="#ff7a1a"/><circle cx="104" cy="136" r="6" fill="#ffc14d"/>
+<text x="70" y="172" font-size="16" xml:space="preserve" ><tspan fill="#a1847a"># compte.ocsh</tspan></text>
+<text x="70" y="197" font-size="16" xml:space="preserve" ><tspan fill="#ff7a1a">for nom in alpha beta</tspan></text>
+<text x="70" y="222" font-size="16" xml:space="preserve" ><tspan fill="#ff7a1a">do</tspan></text>
+<text x="70" y="247" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">    say bonjour $nom &gt;&gt; noms.txt</tspan></text>
+<text x="70" y="272" font-size="16" xml:space="preserve" ><tspan fill="#ff7a1a">done</tspan></text>
+<text x="70" y="297" font-size="16" xml:space="preserve" ><tspan fill="#ff7a1a">if test -f noms.txt</tspan></text>
+<text x="70" y="322" font-size="16" xml:space="preserve" ><tspan fill="#ff7a1a">then</tspan></text>
+<text x="70" y="347" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">    show noms.txt -&gt; wc -l</tspan></text>
+<text x="70" y="372" font-size="16" xml:space="preserve" ><tspan fill="#ff7a1a">else</tspan></text>
+<text x="70" y="397" font-size="16" xml:space="preserve" ><tspan fill="#fff1e6">    say fichier absent</tspan></text>
+<text x="70" y="422" font-size="16" xml:space="preserve" ><tspan fill="#ff7a1a">fi</tspan></text>
+<rect y="84" width="60" height="3" fill="#fff1e6" opacity=".8"><animate attributeName="x" values="40;200;40" dur="3s" repeatCount="indefinite"/></rect>
+</g></svg>

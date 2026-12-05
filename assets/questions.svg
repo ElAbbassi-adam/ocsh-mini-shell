@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390">
+<style>text{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}.e{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-190px);opacity:0}}.h{animation:heat 4s ease-in-out infinite}@keyframes heat{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.h{animation:none}.e{display:none}}</style>
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="repeat"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ffc14d"/><stop offset="1" stop-color="#ff3b30"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="360 0" dur="5s" repeatCount="indefinite"/></linearGradient><radialGradient id="f" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".4"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".11"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><clipPath id="k"><rect width="1000" height="390" rx="18"/></clipPath></defs><g clip-path="url(#k)">
+<rect width="1000" height="390" fill="#0f0807"/><rect class="h" width="1000" height="390" fill="url(#f)"/>
+<circle class="e" cx="822" cy="396" r="2.2" fill="#ff7a1a" opacity="0" style="animation-duration:6.9s;animation-delay:-0.3s"/>
+<circle class="e" cx="159" cy="402" r="1.9" fill="#ffc14d" opacity="0" style="animation-duration:5.2s;animation-delay:-6.2s"/>
+<circle class="e" cx="289" cy="391" r="2.2" fill="#ffc14d" opacity="0" style="animation-duration:7.4s;animation-delay:-7.3s"/>
+<circle class="e" cx="562" cy="403" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:6.0s;animation-delay:-6.4s"/>
+<circle class="e" cx="281" cy="402" r="2.2" fill="#ffc14d" opacity="0" style="animation-duration:3.9s;animation-delay:-3.4s"/>
+<circle class="e" cx="105" cy="383" r="2.2" fill="#ff7a1a" opacity="0" style="animation-duration:5.5s;animation-delay:-0.8s"/>
+<circle class="e" cx="211" cy="404" r="2.0" fill="#ff7a1a" opacity="0" style="animation-duration:3.9s;animation-delay:-0.4s"/>
+<circle class="e" cx="934" cy="372" r="2.2" fill="#ff7a1a" opacity="0" style="animation-duration:5.7s;animation-delay:-6.7s"/>
+<circle class="e" cx="208" cy="392" r="1.9" fill="#ffc14d" opacity="0" style="animation-duration:7.5s;animation-delay:-4.0s"/>
+<circle class="e" cx="948" cy="361" r="2.0" fill="#ff3b30" opacity="0" style="animation-duration:6.2s;animation-delay:-2.4s"/>
+<circle class="e" cx="613" cy="367" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:5.9s;animation-delay:-0.9s"/>
+<circle class="e" cx="688" cy="377" r="1.5" fill="#ff3b30" opacity="0" style="animation-duration:5.2s;animation-delay:-1.8s"/>
+<circle class="e" cx="621" cy="373" r="2.3" fill="#ffc14d" opacity="0" style="animation-duration:5.8s;animation-delay:-1.5s"/>
+<circle class="e" cx="183" cy="361" r="2.0" fill="#ffc14d" opacity="0" style="animation-duration:7.6s;animation-delay:-5.0s"/>
+<circle class="e" cx="323" cy="383" r="1.6" fill="#ff7a1a" opacity="0" style="animation-duration:4.8s;animation-delay:-5.4s"/>
+<circle class="e" cx="510" cy="363" r="1.3" fill="#ffc14d" opacity="0" style="animation-duration:6.9s;animation-delay:-3.2s"/>
+<circle class="e" cx="461" cy="375" r="2.2" fill="#ff3b30" opacity="0" style="animation-duration:7.5s;animation-delay:-5.4s"/>
+<circle class="e" cx="920" cy="388" r="1.7" fill="#ff7a1a" opacity="0" style="animation-duration:7.1s;animation-delay:-4.1s"/>
+<circle class="e" cx="492" cy="379" r="2.1" fill="#ff7a1a" opacity="0" style="animation-duration:7.7s;animation-delay:-1.5s"/>
+<circle class="e" cx="706" cy="377" r="1.7" fill="#ffc14d" opacity="0" style="animation-duration:7.0s;animation-delay:-1.4s"/>
+<circle class="e" cx="32" cy="394" r="1.2" fill="#ffc14d" opacity="0" style="animation-duration:7.1s;animation-delay:-1.5s"/>
+<circle class="e" cx="524" cy="388" r="1.5" fill="#ffc14d" opacity="0" style="animation-duration:4.6s;animation-delay:-3.3s"/>
+<circle class="e" cx="910" cy="386" r="1.9" fill="#ff7a1a" opacity="0" style="animation-duration:6.2s;animation-delay:-5.3s"/>
+<circle class="e" cx="513" cy="369" r="2.1" fill="#ff7a1a" opacity="0" style="animation-duration:4.9s;animation-delay:-6.4s"/>
+<circle class="e" cx="341" cy="383" r="2.0" fill="#ffc14d" opacity="0" style="animation-duration:5.2s;animation-delay:-4.8s"/>
+<circle class="e" cx="337" cy="401" r="1.6" fill="#ff7a1a" opacity="0" style="animation-duration:6.8s;animation-delay:-1.3s"/>
+<text x="40" y="66" font-size="40" font-weight="bold" fill="url(#t)">Questions clés</text><text x="960" y="66" font-size="40" font-weight="bold" fill="#ff7a1a" fill-opacity=".28" text-anchor="end">06</text><rect x="40" y="84" width="220" height="3" fill="url(#t)"/>
+<rect x="40" y="112" width="920" height="116" rx="12" fill="#0a0504" fill-opacity=".93" stroke="#ff3b30" stroke-opacity=".45"/><rect x="40" y="112" width="920" height="116" rx="12" fill="none" stroke="#ffc14d" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/></rect>
+<text x="68" y="150" font-size="19" xml:space="preserve" font-weight="bold"><tspan fill="#ff3b30">Pourquoi go ne fait pas de fork ?</tspan></text>
+<text x="68" y="182" font-size="15" xml:space="preserve" ><tspan fill="#fff1e6">Chaque processus a son propre dossier courant. Un chdir fait dans un fils</tspan></text>
+<text x="68" y="206" font-size="15" xml:space="preserve" ><tspan fill="#fff1e6">disparaîtrait avec lui, donc go s'exécute dans le shell.</tspan></text>
+<rect x="40" y="244" width="920" height="116" rx="12" fill="#0a0504" fill-opacity=".93" stroke="#ffc14d" stroke-opacity=".45"/><rect x="40" y="244" width="920" height="116" rx="12" fill="none" stroke="#ffc14d" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/></rect>
+<text x="68" y="282" font-size="19" xml:space="preserve" font-weight="bold"><tspan fill="#ffc14d">Comment les zombies sont-ils évités ?</tspan></text>
+<text x="68" y="314" font-size="15" xml:space="preserve" ><tspan fill="#fff1e6">À chaque SIGCHLD, le shell appelle waitpid sans bloquer</tspan></text>
+<text x="68" y="338" font-size="15" xml:space="preserve" ><tspan fill="#fff1e6">et récupère le statut des fils terminés.</tspan></text>
+<rect y="84" width="60" height="3" fill="#fff1e6" opacity=".8"><animate attributeName="x" values="40;200;40" dur="3s" repeatCount="indefinite"/></rect>
+</g></svg>

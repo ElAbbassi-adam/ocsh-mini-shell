@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<style>text{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}
+.e{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-330px);opacity:0}}
+.r{animation:in .35s ease-out both}@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.c{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.h{animation:heat 4s ease-in-out infinite}@keyframes heat{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.r,.c,.h{animation:none}.e{display:none}}</style>
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="repeat"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ffc14d"/><stop offset="1" stop-color="#ff3b30"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="360 0" dur="5s" repeatCount="indefinite"/></linearGradient>
+<radialGradient id="f" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".55"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".14"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient>
+<clipPath id="k"><rect width="1000" height="420" rx="18"/></clipPath></defs><g clip-path="url(#k)">
+<rect width="1000" height="420" fill="#0f0807"/><rect class="h" width="1000" height="420" fill="url(#f)"/>
+<circle class="e" cx="341" cy="389" r="1.7" fill="#ff3b30" opacity="0" style="animation-duration:3.8s;animation-delay:-4.3s"/>
+<circle class="e" cx="384" cy="417" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:4.5s;animation-delay:-0.7s"/>
+<circle class="e" cx="438" cy="384" r="1.4" fill="#ffc14d" opacity="0" style="animation-duration:5.4s;animation-delay:-6.6s"/>
+<circle class="e" cx="136" cy="394" r="2.1" fill="#ffc14d" opacity="0" style="animation-duration:7.8s;animation-delay:-4.6s"/>
+<circle class="e" cx="416" cy="383" r="2.8" fill="#ff3b30" opacity="0" style="animation-duration:6.0s;animation-delay:-1.1s"/>
+<circle class="e" cx="439" cy="389" r="2.0" fill="#ffc14d" opacity="0" style="animation-duration:4.9s;animation-delay:-6.5s"/>
+<circle class="e" cx="195" cy="386" r="2.0" fill="#ffc14d" opacity="0" style="animation-duration:4.3s;animation-delay:-0.8s"/>
+<circle class="e" cx="739" cy="384" r="2.0" fill="#ffc14d" opacity="0" style="animation-duration:4.4s;animation-delay:-5.4s"/>
+<circle class="e" cx="447" cy="429" r="1.6" fill="#ffc14d" opacity="0" style="animation-duration:7.7s;animation-delay:-2.9s"/>
+<circle class="e" cx="264" cy="430" r="1.3" fill="#ff3b30" opacity="0" style="animation-duration:3.9s;animation-delay:-2.4s"/>
+<circle class="e" cx="516" cy="401" r="2.3" fill="#ff7a1a" opacity="0" style="animation-duration:6.2s;animation-delay:-0.6s"/>
+<circle class="e" cx="534" cy="406" r="1.3" fill="#ff7a1a" opacity="0" style="animation-duration:4.2s;animation-delay:-3.9s"/>
+<circle class="e" cx="50" cy="422" r="1.1" fill="#ffc14d" opacity="0" style="animation-duration:6.1s;animation-delay:-7.0s"/>
+<circle class="e" cx="331" cy="401" r="2.3" fill="#ffc14d" opacity="0" style="animation-duration:5.7s;animation-delay:-6.4s"/>
+<circle class="e" cx="80" cy="385" r="2.7" fill="#ff7a1a" opacity="0" style="animation-duration:6.6s;animation-delay:-0.5s"/>
+<circle class="e" cx="758" cy="424" r="1.6" fill="#ffc14d" opacity="0" style="animation-duration:8.0s;animation-delay:-6.6s"/>
+<circle class="e" cx="301" cy="425" r="1.7" fill="#ffc14d" opacity="0" style="animation-duration:5.1s;animation-delay:-7.5s"/>
+<circle class="e" cx="373" cy="390" r="2.1" fill="#ff7a1a" opacity="0" style="animation-duration:3.8s;animation-delay:-6.1s"/>
+<circle class="e" cx="142" cy="427" r="1.4" fill="#ff7a1a" opacity="0" style="animation-duration:7.6s;animation-delay:-4.0s"/>
+<circle class="e" cx="180" cy="408" r="1.7" fill="#ff7a1a" opacity="0" style="animation-duration:7.5s;animation-delay:-6.6s"/>
+<circle class="e" cx="894" cy="415" r="1.5" fill="#ff7a1a" opacity="0" style="animation-duration:7.9s;animation-delay:-5.5s"/>
+<circle class="e" cx="399" cy="394" r="1.3" fill="#ff3b30" opacity="0" style="animation-duration:4.2s;animation-delay:-5.3s"/>
+<circle class="e" cx="22" cy="411" r="2.5" fill="#ff3b30" opacity="0" style="animation-duration:4.7s;animation-delay:-0.0s"/>
+<circle class="e" cx="439" cy="414" r="1.7" fill="#ffc14d" opacity="0" style="animation-duration:4.9s;animation-delay:-1.0s"/>
+<circle class="e" cx="889" cy="412" r="2.7" fill="#ffc14d" opacity="0" style="animation-duration:6.5s;animation-delay:-0.4s"/>
+<circle class="e" cx="931" cy="429" r="2.7" fill="#ffc14d" opacity="0" style="animation-duration:7.1s;animation-delay:-3.1s"/>
+<circle class="e" cx="418" cy="405" r="1.2" fill="#ffc14d" opacity="0" style="animation-duration:5.3s;animation-delay:-1.5s"/>
+<circle class="e" cx="223" cy="408" r="1.3" fill="#ff7a1a" opacity="0" style="animation-duration:6.2s;animation-delay:-0.8s"/>
+<circle class="e" cx="590" cy="389" r="2.0" fill="#ff7a1a" opacity="0" style="animation-duration:6.3s;animation-delay:-0.6s"/>
+<circle class="e" cx="222" cy="419" r="1.7" fill="#ffc14d" opacity="0" style="animation-duration:4.6s;animation-delay:-2.8s"/>
+<circle class="e" cx="382" cy="410" r="1.2" fill="#ff7a1a" opacity="0" style="animation-duration:8.0s;animation-delay:-3.7s"/>
+<circle class="e" cx="505" cy="399" r="1.2" fill="#ff3b30" opacity="0" style="animation-duration:6.9s;animation-delay:-5.9s"/>
+<circle class="e" cx="500" cy="424" r="1.3" fill="#ff3b30" opacity="0" style="animation-duration:4.4s;animation-delay:-7.6s"/>
+<circle class="e" cx="380" cy="389" r="2.2" fill="#ff3b30" opacity="0" style="animation-duration:6.9s;animation-delay:-2.4s"/>
+<circle class="e" cx="668" cy="385" r="2.3" fill="#ff7a1a" opacity="0" style="animation-duration:5.8s;animation-delay:-7.3s"/>
+<circle class="e" cx="374" cy="429" r="1.4" fill="#ffc14d" opacity="0" style="animation-duration:7.0s;animation-delay:-2.6s"/>
+<circle class="e" cx="238" cy="419" r="2.5" fill="#ff3b30" opacity="0" style="animation-duration:7.1s;animation-delay:-6.5s"/>
+<circle class="e" cx="767" cy="394" r="1.4" fill="#ff7a1a" opacity="0" style="animation-duration:5.1s;animation-delay:-0.2s"/>
+<circle class="e" cx="38" cy="430" r="1.5" fill="#ff7a1a" opacity="0" style="animation-duration:4.4s;animation-delay:-4.8s"/>
+<circle class="e" cx="362" cy="408" r="2.5" fill="#ffc14d" opacity="0" style="animation-duration:7.9s;animation-delay:-7.6s"/>
+<circle class="e" cx="383" cy="385" r="1.4" fill="#ff3b30" opacity="0" style="animation-duration:5.6s;animation-delay:-2.7s"/>
+<circle class="e" cx="504" cy="419" r="2.8" fill="#ffc14d" opacity="0" style="animation-duration:7.3s;animation-delay:-3.8s"/>
+<circle class="e" cx="678" cy="402" r="2.4" fill="#ff3b30" opacity="0" style="animation-duration:7.3s;animation-delay:-1.0s"/>
+<circle class="e" cx="407" cy="430" r="2.3" fill="#ff3b30" opacity="0" style="animation-duration:5.7s;animation-delay:-1.4s"/>
+<circle class="e" cx="818" cy="420" r="1.6" fill="#ffc14d" opacity="0" style="animation-duration:5.3s;animation-delay:-3.2s"/>
+<circle class="e" cx="979" cy="385" r="2.3" fill="#ff3b30" opacity="0" style="animation-duration:8.0s;animation-delay:-0.2s"/>
+<text x="56" y="205" font-size="122" font-weight="bold" fill="url(#t)">ocsh</text>
+<rect x="60" y="232" width="300" height="3" fill="url(#t)"/>
+<text x="60" y="268" font-size="19" fill="#fff1e6">un shell. écrit en C.</text>
+<text x="60" y="296" font-size="19" fill="#ff7a1a">directement sur le noyau.</text>
+<rect x="458" y="62" width="500" height="296" rx="12" fill="#0a0504" fill-opacity=".93" stroke="#ff7a1a" stroke-opacity=".45"/>
+<circle cx="482" cy="86" r="6" fill="#ff3b30"/>
+<circle cx="502" cy="86" r="6" fill="#ff7a1a"/>
+<circle cx="522" cy="86" r="6" fill="#ffc14d"/>
+<g class="r" style="animation-delay:0.5s"><text x="482" y="126" font-size="16" xml:space="preserve"><tspan fill="#ff3b30">ocsh</tspan><tspan fill="#ff7a1a"> » </tspan><tspan fill="#fff1e6">say hello &gt; f.txt</tspan></text></g>
+<g class="r" style="animation-delay:1.1s"><text x="482" y="155" font-size="16" xml:space="preserve"><tspan fill="#ff3b30">ocsh</tspan><tspan fill="#ff7a1a"> » </tspan><tspan fill="#fff1e6">show f.txt -&gt; wc -l</tspan></text></g>
+<g class="r" style="animation-delay:1.7s"><text x="482" y="184" font-size="16" xml:space="preserve"><tspan fill="#fff1e6">1</tspan></text></g>
+<g class="r" style="animation-delay:2.3s"><text x="482" y="213" font-size="16" xml:space="preserve"><tspan fill="#ff3b30">ocsh</tspan><tspan fill="#ff7a1a"> » </tspan><tspan fill="#fff1e6">sleep 10 &amp;</tspan></text></g>
+<g class="r" style="animation-delay:2.9s"><text x="482" y="242" font-size="16" xml:space="preserve"><tspan fill="#ffc14d">● job 1 lancé</tspan><tspan fill="#8a6f66">  pid 4242</tspan></text></g>
+<g class="r" style="animation-delay:3.5s"><text x="482" y="271" font-size="16" xml:space="preserve"><tspan fill="#ff3b30">ocsh</tspan><tspan fill="#ff7a1a"> » </tspan><tspan fill="#fff1e6">osinfo</tspan></text></g>
+<g class="r" style="animation-delay:4.1s"><text x="482" y="300" font-size="16" xml:space="preserve"><tspan fill="#ff7a1a">Systèmes d'Exploitation -- UIR/ESIN</tspan></text></g>
+<g class="r" style="animation-delay:4.8s"><text x="482" y="329" font-size="16" xml:space="preserve"><tspan fill="#ff3b30">ocsh</tspan><tspan fill="#ff7a1a"> » </tspan></text><rect class="c" x="548" y="315" width="9" height="18" fill="#fff1e6"/></g><text x="60" y="358" font-size="17" xml:space="preserve" ><tspan fill="#ffc14d">Adam EL ABBASSI</tspan></text><text x="60" y="386" font-size="13" xml:space="preserve" ><tspan fill="#a1847a">Projet 3 · Systèmes d'Exploitation · UIR · Pr Tougui</tspan></text></g></svg>
