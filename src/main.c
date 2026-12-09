@@ -12,15 +12,25 @@
  */
 #include "shell.h"
 
+/* État global du shell (défini ici, déclaré extern dans shell.h) : mode interactif, dernier code, Ctrl+C reçu, etc. */
 ShellState g_shell;
 
+/*
+ * Gestionnaire de SIGINT (Ctrl+C), installé SEULEMENT pendant l'exécution d'une ligne.
+ * Il se contente de lever un drapeau : les boucles de script le testent (halted)
+ * pour s'arrêter. Au prompt, SIGINT est ignoré : Ctrl+C ne tue jamais le shell.
+ */
 static void onInterrupt(int signo)
 {
 	(void)signo;
 	g_shell.gotCtrlC = 1;
 }
 
-/* .ocshrc du dossier courant, sinon celui du dossier personnel. */
+/*
+ * Exécute .ocshrc au démarrage (alias, variables, export...) : celui du dossier
+ * courant s'il existe, sinon celui du dossier personnel $HOME. Un « quit » dedans
+ * ne doit pas fermer le shell, d'où la remise de wantsExit à 0.
+ */
 static void loadStartupFile(void)
 {
 	char        path[PATH_SIZE + 16] = ".ocshrc";
@@ -38,7 +48,11 @@ static void loadStartupFile(void)
 	g_shell.wantsExit = 0;
 }
 
-/* Si un if/while/for reste ouvert, lit les lignes suivantes. */
+/*
+ * Si la ligne tapée ouvre un bloc (if / while / for) non refermé, lit les lignes
+ * suivantes avec l'invite « ┆ » jusqu'à ce que blockBalance retombe à 0.
+ * Renvoie -1 si l'entrée se termine avant la fin du bloc.
+ */
 static int completeBlock(TextBuf *source)
 {
 	while (blockBalance(source->data) > 0)
@@ -54,6 +68,7 @@ static int completeBlock(TextBuf *source)
 	return 0;
 }
 
+/* Durée écoulée depuis « start » en secondes (horloge monotone), affichée dans l'invite. */
 static double secondsSince(const struct timespec *start)
 {
 	struct timespec now;
@@ -62,6 +77,16 @@ static double secondsSince(const struct timespec *start)
 	return (double)(now.tv_sec - start->tv_sec) + (double)(now.tv_nsec - start->tv_nsec) / 1e9;
 }
 
+/*
+ * Boucle principale du shell (REPL), répétée jusqu'à quit ou Ctrl+D :
+ *   1. tasksReport    annonce les jobs terminés pendant qu'on tapait
+ *   2. buildPrompt    construit l'invite
+ *   3. askLine        lit une ligne (NULL = Ctrl+D = fin)
+ *   4. pastRecord     l'ajoute à l'historique
+ *   5. completeBlock  complète un bloc if/for/while si besoin
+ *   6. runSource      exécute (avec onInterrupt actif pendant ce temps)
+ * Le chronomètre sert à afficher la durée dans l'invite.
+ */
 static void converse(void)
 {
 	double elapsed = 0;
@@ -105,6 +130,15 @@ static void converse(void)
 	}
 }
 
+/*
+ * Point d'entrée.
+ *   - ./ocsh script.ocsh : mode script, on exécute le fichier et on sort.
+ *   - sinon mode interactif : on repère si l'entrée est un terminal (isatty), on
+ *     ignore SIGINT / SIGTSTP / SIGTTIN / SIGTTOU (le shell ne doit pas être arrêté
+ *     par le terminal), on prépare la complétion, on affiche l'accueil, on lit
+ *     .ocshrc, puis on entre dans converse().
+ * SIGCHLD est surveillé dès le début (tasksInstallWatcher) pour ne laisser aucun zombie.
+ */
 int main(int argc, char **argv)
 {
 	tasksInstallWatcher();

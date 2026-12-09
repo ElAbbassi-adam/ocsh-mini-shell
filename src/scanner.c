@@ -1,6 +1,15 @@
 /* scanner.c : transforme une ligne en jetons (guillemets, variables, substitutions). */
 #include "shell.h"
 
+/*
+ * État de l'analyseur pendant la lecture d'une ligne.
+ *   word      mot en cours de construction
+ *   open      vrai si un mot est commencé (même vide : "" est un mot)
+ *   disguised vrai si le mot contient un guillemet, un \ ou un $ : il ne pourra
+ *             alors plus être pris pour un opérateur (« "->" » reste un texte)
+ *   failed    une erreur de syntaxe a été signalée
+ *   out       tableau de jetons à remplir
+ */
 typedef struct
 {
 	TextBuf   word;
@@ -10,6 +19,10 @@ typedef struct
 	TokenSet *out;
 } Scanner;
 
+/*
+ * Reconnaît les opérateurs du sujet. Un mot n'est un opérateur que s'il est
+ * ENTIER égal à ->, <, >, >> ou & : c'est pourquoi ils doivent être entourés d'espaces.
+ */
 static TokenType classify(const char *word)
 {
 	static const struct { const char *mark; TokenType type; } operators[] = {
@@ -23,6 +36,10 @@ static TokenType classify(const char *word)
 	return TK_WORD;
 }
 
+/*
+ * Termine le mot en cours et l'ajoute à la liste des jetons (limite : MAX_TOKENS).
+ * Un mot « déguisé » est toujours un mot simple, jamais un opérateur.
+ */
 static void closeWord(Scanner *sc)
 {
 	if (!sc->open)
@@ -45,13 +62,23 @@ static void closeWord(Scanner *sc)
 	sc->disguised = 0;
 }
 
+/* Ajoute un caractère au mot en cours (et marque le mot comme ouvert). */
 static void feed(Scanner *sc, char letter)
 {
 	sc->open = 1;
 	bufPush(&sc->word, letter);
 }
 
-/* Exécute inner dans un sous-shell et récupère tout ce qu'il écrit. */
+/*
+ * Substitution de commande : exécute « inner » et récupère ce qu'il affiche.
+ *   1. pipe()  : tuyau entre le fils et nous
+ *   2. fork()  : le fils branche sa sortie sur le tuyau (dup2), exécute le texte
+ *               avec runSource, puis _exit
+ *   3. le père ferme le bout d'écriture (sinon read ne verrait jamais la fin),
+ *      lit tout par blocs de 512 octets, attend le fils (waitpid)
+ *   4. comme bash, on retire les \n finaux du résultat
+ * Dans le fils : pas de terminal à contrôler (isInteractive = 0) et Ctrl+C tue.
+ */
 static void captureOutput(const char *inner, TextBuf *result)
 {
 	int channel[2];
@@ -97,7 +124,13 @@ static void captureOutput(const char *inner, TextBuf *result)
 		result->data[--result->length] = '\0';
 }
 
-/* Remplace $(...) ou `...` ; renvoie la position du caractère fermant. */
+/*
+ * Traite $(...) et `...` ; renvoie la position du caractère fermant.
+ * Pour $(...) on compte les parenthèses (imbrication autorisée) en ignorant
+ * celles qui sont entre guillemets ; pour les backticks, on cherche le suivant.
+ * Le texte intérieur est exécuté par captureOutput, puis le résultat est inséré
+ * dans la ligne.
+ */
 static const char *expandCommand(Scanner *sc, const char *at, int quoted)
 {
 	const char *begin;
@@ -141,7 +174,10 @@ static const char *expandCommand(Scanner *sc, const char *at, int quoted)
 	bufInit(&produced);
 	captureOutput(inner, &produced);
 
-	/* Hors guillemets, le résultat est découpé en mots (sauf dans nom=valeur). */
+	/*
+	 * Hors guillemets, le résultat est découpé en plusieurs mots (comme bash),
+	 * sauf à droite d'un nom=valeur où il reste en un seul morceau.
+	 */
 	int keepWhole = quoted || looksLikeAssignment(sc->word.data);
 	for (const char *p = produced.data; *p; p++)
 	{
@@ -158,7 +194,13 @@ static const char *expandCommand(Scanner *sc, const char *at, int quoted)
 	return end;
 }
 
-/* Remplace $nom, ${nom}, $? et $! ; renvoie la position du dernier caractère lu. */
+/*
+ * Traite $nom, ${nom}, $? et $! ; renvoie la position du dernier caractère lu.
+ *   $?  code de la dernière commande au premier plan
+ *   $!  PID de la dernière commande lancée en arrière-plan (vide s'il n'y en a pas)
+ *   ${nom} permet de coller du texte juste après : ${x}abc
+ * Une variable inconnue donne un mot vide ; un $ seul reste un $.
+ */
 static const char *expandVariable(Scanner *sc, const char *at)
 {
 	char        name[128];
@@ -218,6 +260,17 @@ static const char *expandVariable(Scanner *sc, const char *at)
 	return last;
 }
 
+/*
+ * Fonction principale : transforme une ligne de texte en jetons.
+ * On lit caractère par caractère avec un petit automate :
+ *   - dans '...'      tout est littéral
+ *   - "..." et \     protègent les espaces mais laissent passer $ et `
+ *   - $( ) et `       substitution de commande
+ *   - $               variable
+ *   - espace          ferme le mot en cours
+ * Renvoie 0 si tout va bien, -1 en cas d'erreur de syntaxe (guillemet ou
+ * parenthèse jamais refermés, trop de mots) ; runCommand renvoie alors le code 2.
+ */
 int scanLine(const char *source, TokenSet *out)
 {
 	Scanner sc = { .out = out };
@@ -279,6 +332,7 @@ int scanLine(const char *source, TokenSet *out)
 	return 0;
 }
 
+/* Libère la mémoire des mots d'un TokenSet (chaque valeur a été copiée avec safeCopy). */
 void tokensRelease(TokenSet *set)
 {
 	while (set->total > 0)

@@ -1,15 +1,22 @@
 /* memory.c : allocations, texte extensible et variables du shell. */
 #include "shell.h"
 
+/* Une variable du shell : un nom et sa valeur (deux chaînes allouées). */
 typedef struct
 {
 	char *key;
 	char *content;
 } Symbol;
 
+/* Table des variables (64 maximum) ; tableSize = nombre de cases utilisées. */
 static Symbol table[MAX_SYMBOLS];
 static int    tableSize = 0;
 
+/*
+ * realloc avec contrôle : si la mémoire manque, on affiche l'erreur et on quitte
+ * proprement au lieu de continuer avec un pointeur NULL.
+ * safeAlloc(NULL, n) se comporte comme malloc.
+ */
 void *safeAlloc(void *old, size_t size)
 {
 	void *fresh = realloc(old, size);
@@ -22,6 +29,7 @@ void *safeAlloc(void *old, size_t size)
 	return fresh;
 }
 
+/* Copie une chaîne dans un nouveau bloc (équivalent de strdup, avec contrôle). */
 char *safeCopy(const char *text)
 {
 	char *twin = safeAlloc(NULL, strlen(text) + 1);
@@ -29,6 +37,7 @@ char *safeCopy(const char *text)
 	return strcpy(twin, text);
 }
 
+/* Initialise un tampon de texte extensible (32 octets au départ). */
 void bufInit(TextBuf *buf)
 {
 	buf->room = 32;
@@ -37,6 +46,11 @@ void bufInit(TextBuf *buf)
 	buf->data[0] = '\0';
 }
 
+/*
+ * Ajoute un caractère ; la capacité double quand elle est pleine.
+ * Le texte est toujours terminé par '\0' : on peut l'utiliser comme une chaîne C.
+ * Utile car on ignore à l'avance la taille d'un mot ou d'une sortie $(...).
+ */
 void bufPush(TextBuf *buf, char letter)
 {
 	if (buf->length + 2 > buf->room)
@@ -48,13 +62,14 @@ void bufPush(TextBuf *buf, char letter)
 	buf->data[buf->length] = '\0';
 }
 
+/* Ajoute toute une chaîne à la fin du tampon. */
 void bufAppend(TextBuf *buf, const char *text)
 {
 	while (*text)
 		bufPush(buf, *text++);
 }
 
-/* Un identifiant commence par une lettre ou _, puis lettres, chiffres ou _. */
+/* Vrai si les « length » premiers caractères forment un nom valide de variable. */
 int isIdentifier(const char *text, size_t length)
 {
 	if (length == 0 || !(isalpha((unsigned char)text[0]) || text[0] == '_'))
@@ -65,6 +80,7 @@ int isIdentifier(const char *text, size_t length)
 	return 1;
 }
 
+/* Vrai si le mot a la forme nom=valeur (un identifiant valide avant le premier =). */
 int looksLikeAssignment(const char *text)
 {
 	const char *sign = strchr(text, '=');
@@ -72,6 +88,7 @@ int looksLikeAssignment(const char *text)
 	return sign && isIdentifier(text, (size_t)(sign - text));
 }
 
+/* Cherche une variable par son nom dans la table ; NULL si elle n'existe pas. */
 static Symbol *symbolFind(const char *key)
 {
 	for (Symbol *cell = table; cell < table + tableSize; cell++)
@@ -80,7 +97,7 @@ static Symbol *symbolFind(const char *key)
 	return NULL;
 }
 
-/* Variable du shell d'abord, environnement ensuite. */
+/* Valeur d'une variable : d'abord celles du shell, puis l'environnement (HOME, PATH...). */
 const char *symbolGet(const char *key)
 {
 	Symbol *cell = symbolFind(key);
@@ -88,6 +105,11 @@ const char *symbolGet(const char *key)
 	return cell ? cell->content : getenv(key);
 }
 
+/*
+ * Crée ou modifie une variable (64 maximum).
+ * Si elle est déjà exportée (présente dans l'environnement), on met aussi
+ * l'environnement à jour pour que les programmes lancés voient la nouvelle valeur.
+ */
 int symbolSet(const char *key, const char *content)
 {
 	Symbol *cell = symbolFind(key);
@@ -111,6 +133,7 @@ int symbolSet(const char *key, const char *content)
 	return 0;
 }
 
+/* Exporte une variable : setenv la copie dans l'environnement, hérité par les fils. */
 int symbolExport(const char *key)
 {
 	const char *content = symbolGet(key);

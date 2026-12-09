@@ -1,6 +1,7 @@
 /* script.c : découpe un texte en instructions, construit un arbre, puis l'exécute. */
 #include "shell.h"
 
+/* Liste de lignes (instructions) : tableau de chaînes qui grandit tout seul. */
 typedef struct
 {
 	char **lines;
@@ -8,6 +9,7 @@ typedef struct
 	int    room;
 } Listing;
 
+/* Types de nœuds de l'arbre : instruction simple, if, while, for. */
 typedef enum
 {
 	ND_PLAIN,
@@ -16,6 +18,14 @@ typedef enum
 	ND_FOR
 } NodeType;
 
+/*
+ * Nœud de l'arbre d'un script.
+ *   text      la ligne source (commande, ou « if cmd », « for x in a b »...)
+ *   test      condition (if / while)
+ *   body      instructions du bloc (then / do)
+ *   fallback  instructions du else
+ *   next      instruction suivante dans la même séquence
+ */
 typedef struct Node
 {
 	NodeType     type;
@@ -26,6 +36,7 @@ typedef struct Node
 	struct Node *next;
 } Node;
 
+/* Lecteur : parcourt la liste de lignes (cursor) et note une erreur de syntaxe (broken). */
 typedef struct
 {
 	const Listing *src;
@@ -33,6 +44,7 @@ typedef struct
 	int            broken;
 } Reader;
 
+/* Vrai si la ligne commence par ce MOT entier (« do » oui, « done » non). */
 static int startsWith(const char *line, const char *keyword)
 {
 	size_t length = strlen(keyword);
@@ -40,11 +52,13 @@ static int startsWith(const char *line, const char *keyword)
 	return !strncmp(line, keyword, length) && (!line[length] || isspace((unsigned char)line[length]));
 }
 
+/* Vrai si la ligne ouvre un bloc : if, while ou for. */
 static int opensBlock(const char *line)
 {
 	return startsWith(line, "if") || startsWith(line, "while") || startsWith(line, "for");
 }
 
+/* Ajoute une ligne à la liste (capacité doublée si besoin). */
 static void listingAdd(Listing *list, const char *line)
 {
 	if (list->count == list->room)
@@ -55,6 +69,7 @@ static void listingAdd(Listing *list, const char *line)
 	list->lines[list->count++] = safeCopy(line);
 }
 
+/* Libère la liste et toutes ses lignes. */
 static void listingFree(Listing *list)
 {
 	while (list->count)
@@ -62,7 +77,12 @@ static void listingFree(Listing *list)
 	free(list->lines);
 }
 
-/* Nettoie une instruction ; "then say ok" devient "then" puis "say ok". */
+/*
+ * Nettoie une instruction (espaces autour) et la range dans la liste.
+ * Les mots then / do / else sont séparés : « then say ok » devient deux lignes,
+ * « then » puis « say ok ». L'analyse est ainsi la même qu'on écrive sur une
+ * ligne ou sur plusieurs.
+ */
 static void keepStatement(Listing *list, char *line)
 {
 	static const char *leaders[] = { "then", "do", "else" };
@@ -86,7 +106,11 @@ static void keepStatement(Listing *list, char *line)
 	listingAdd(list, line);
 }
 
-/* Coupe sur les ; et les fins de ligne, hors guillemets et parenthèses. */
+/*
+ * Découpe un texte en instructions : sur chaque fin de ligne et sur ';'
+ * HORS guillemets et parenthèses. Gère aussi les \ et ignore les commentaires #.
+ * Sert à tout : script, .ocshrc, ligne tapée et contenu de $(...).
+ */
 static void splitText(const char *text, Listing *list)
 {
 	TextBuf piece;
@@ -137,7 +161,10 @@ static void splitText(const char *text, Listing *list)
 	free(piece.data);
 }
 
-/* Nombre de blocs encore ouverts : sert à demander la suite au clavier. */
+/*
+ * Nombre de blocs encore ouverts (if/while/for moins fi/done).
+ * Si > 0, main.c continue à lire des lignes au clavier (invite « ┆ »).
+ */
 int blockBalance(const char *text)
 {
 	Listing list = { 0 };
@@ -155,12 +182,17 @@ int blockBalance(const char *text)
 	return open;
 }
 
+/*
+ * Mot qui termine une séquence d'instructions : then, else, do, fi, done.
+ * readSequence s'arrête dessus, c'est l'appelant qui les consomme.
+ */
 static int isBoundary(const char *line)
 {
 	return startsWith(line, "then") || startsWith(line, "else") || startsWith(line, "do")
 	       || startsWith(line, "fi") || startsWith(line, "done");
 }
 
+/* Crée un nœud vide du type donné (tous les pointeurs à NULL). */
 static Node *newNode(NodeType type, const char *text)
 {
 	Node *node = safeAlloc(NULL, sizeof *node);
@@ -171,6 +203,7 @@ static Node *newNode(NodeType type, const char *text)
 	return node;
 }
 
+/* Libère un arbre récursivement (test, corps, else, puis nœuds suivants). */
 static void treeFree(Node *node)
 {
 	while (node)
@@ -185,6 +218,7 @@ static void treeFree(Node *node)
 	}
 }
 
+/* Si la ligne courante est ce mot-clé, avance d'une ligne et renvoie 1 ; sinon 0. */
 static int accept(Reader *rd, const char *keyword)
 {
 	if (rd->cursor < rd->src->count && startsWith(rd->src->lines[rd->cursor], keyword))
@@ -195,6 +229,7 @@ static int accept(Reader *rd, const char *keyword)
 	return 0;
 }
 
+/* Comme accept, mais le mot est obligatoire : sinon erreur de syntaxe (« attendu : fi »...). */
 static void expect(Reader *rd, const char *keyword)
 {
 	if (!rd->broken && !accept(rd, keyword))
@@ -204,8 +239,17 @@ static void expect(Reader *rd, const char *keyword)
 	}
 }
 
+/* Déclaration anticipée : readStatement et readSequence s'appellent l'une l'autre. */
 static Node *readSequence(Reader *rd);
 
+/*
+ * Lit UNE instruction et construit son nœud. L'analyse est récursive :
+ *   if  <test> then <corps> [else <corps>] fi
+ *   while <test> do <corps> done
+ *   for x in a b c do <corps> done
+ * Le corps d'un bloc est lui-même une séquence, donc des blocs peuvent
+ * contenir d'autres blocs. Sinon : instruction simple.
+ */
 static Node *readStatement(Reader *rd)
 {
 	const char *line = rd->src->lines[rd->cursor++];
@@ -242,6 +286,7 @@ static Node *readStatement(Reader *rd)
 	return newNode(ND_PLAIN, line);
 }
 
+/* Lit des instructions à la suite jusqu'à un mot de frontière (then, else, do, fi, done) ou la fin. */
 static Node *readSequence(Reader *rd)
 {
 	Node  *head = NULL;
@@ -255,13 +300,20 @@ static Node *readSequence(Reader *rd)
 	return head;
 }
 
+/* Vrai si l'exécution doit s'arrêter : « quit » demandé ou Ctrl+C reçu. */
 static int halted(void)
 {
 	return g_shell.wantsExit || g_shell.gotCtrlC;
 }
 
+/* Déclaration anticipée (walkFor et walk s'appellent mutuellement). */
 static int walk(const Node *node);
 
+/*
+ * Exécute « for nom in a b c » : pour chaque valeur, affecte la variable
+ * puis exécute le corps. La ligne d'en-tête est d'abord passée par scanLine,
+ * donc « for f in $(...) » et les variables fonctionnent.
+ */
 static int walkFor(const Node *node)
 {
 	TokenSet head;
@@ -285,6 +337,14 @@ static int walkFor(const Node *node)
 	return status;
 }
 
+/*
+ * Exécute un arbre. Chaque type de nœud :
+ *   ND_PLAIN  -> runCommand (commande ordinaire)
+ *   ND_IF     -> exécute le test ; code 0 = vrai (comme bash) -> corps, sinon else
+ *   ND_WHILE  -> répète le corps tant que le test renvoie 0
+ *   ND_FOR    -> walkFor
+ * On vérifie halted() à chaque tour pour que Ctrl+C ou quit arrête les boucles.
+ */
 static int walk(const Node *node)
 {
 	int status = 0;
@@ -316,6 +376,11 @@ static int walk(const Node *node)
 	return g_shell.gotCtrlC ? (g_shell.lastStatus = 128 + SIGINT) : status;
 }
 
+/*
+ * Point d'entrée commun : exécute un texte quelconque (ligne tapée, script,
+ * .ocshrc, contenu de $(...)). Étapes : splitText -> readSequence (arbre) -> walk.
+ * Renvoie le code de la dernière commande, ou 2 si la syntaxe est incorrecte.
+ */
 int runSource(const char *text)
 {
 	Listing list = { 0 };
@@ -338,6 +403,10 @@ int runSource(const char *text)
 	return status;
 }
 
+/*
+ * Exécute un fichier script (mode « ./ocsh script » et .ocshrc).
+ * On lit tout le fichier en ignorant les \r (fichiers créés sous Windows).
+ */
 int runFile(const char *path)
 {
 	FILE *stream = fopen(path, "r");

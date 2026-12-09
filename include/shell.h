@@ -15,6 +15,12 @@
 #include <time.h>
 #include <unistd.h>
 
+/*
+ * Capacités fixes (tableaux de taille constante, pas d'allocation à gérer) :
+ *   MAX_TOKENS  mots par ligne          MAX_STAGES  commandes par pipeline
+ *   MAX_TASKS   jobs simultanés         MAX_SYMBOLS variables du shell
+ *   PAST_DEPTH  lignes d'historique     PATH_SIZE / TITLE_SIZE  tailles de chemins et de libellés
+ */
 #define MAX_TOKENS  128
 #define MAX_STAGES  16
 #define MAX_TASKS   32
@@ -23,6 +29,10 @@
 #define PATH_SIZE   1024
 #define TITLE_SIZE  256
 
+/*
+ * État global du shell, un seul exemplaire : g_shell (défini dans main.c).
+ * gotCtrlC est volatile sig_atomic_t car il est modifié par un gestionnaire de signal.
+ */
 /* ---------- état global ---------- */
 typedef struct
 {
@@ -36,6 +46,7 @@ typedef struct
 
 extern ShellState g_shell;
 
+/* TextBuf : tampon de caractères qui grandit tout seul (memory.c), plus allocations contrôlées. */
 /* ---------- texte extensible ---------- */
 typedef struct
 {
@@ -50,6 +61,7 @@ void bufAppend(TextBuf *buf, const char *text);
 void *safeAlloc(void *old, size_t size);
 char *safeCopy(const char *text);
 
+/* Variables du shell (memory.c). symbolExport les copie dans l'environnement. */
 /* ---------- variables ---------- */
 const char *symbolGet(const char *key);
 int  symbolSet(const char *key, const char *content);
@@ -57,6 +69,10 @@ int  symbolExport(const char *key);
 int  isIdentifier(const char *text, size_t length);
 int  looksLikeAssignment(const char *text);
 
+/*
+ * Analyse lexicale (scanner.c) : une ligne devient un TokenSet, tableau de jetons.
+ * Un jeton est un mot (TK_WORD) ou un opérateur : -> < > >> &
+ */
 /* ---------- analyse lexicale ---------- */
 typedef enum
 {
@@ -83,6 +99,11 @@ typedef struct
 int  scanLine(const char *source, TokenSet *out);
 void tokensRelease(TokenSet *set);
 
+/*
+ * Plan d'exécution (runner.c). Une ligne devient un Plan = liste de Segments reliés par ->.
+ * Un Segment est une commande : ses arguments (argv, terminé par NULL comme execvp l'exige),
+ * ses redirections éventuelles et le mode ajout (>>). detached = lancé avec &.
+ */
 /* ---------- exécution ---------- */
 typedef struct
 {
@@ -102,6 +123,14 @@ typedef struct
 
 int runCommand(const char *source);
 
+/*
+ * Tâches / jobs (tasks.c). Un Task = un pipeline lancé :
+ *   group        groupe de processus (pour Ctrl+C / Ctrl+Z / SIGCONT sur tout le pipeline)
+ *   pids, states un pid et un état (ACTIVE / PAUSED / OVER) par commande
+ *   exitValue    code de retour du dernier processus ($?)
+ *   brokenByUser vrai si tué par Ctrl+C
+ * Les champs modifiés par le gestionnaire de signal sont volatile.
+ */
 /* ---------- tâches (jobs) ---------- */
 typedef enum
 {
@@ -137,17 +166,23 @@ int   taskForeground(const char *selector);
 int   taskBackground(const char *selector);
 int   decodeStatus(int raw);
 
+/*
+ * Commandes internes (internals.c). Handler = pointeur vers une fonction
+ * int f(int argc, char **argv) ; toutes les internes partagent cette signature.
+ */
 /* ---------- commandes internes ---------- */
 typedef int (*Handler)(int argc, char **argv);
 
 Handler findInternal(int argc, char **argv);
 void    pastRecord(const char *entry);
 
+/* Scripts (script.c) : exécuter un texte, un fichier, et compter les blocs ouverts. */
 /* ---------- scripts ---------- */
 int runSource(const char *text);
 int runFile(const char *path);
 int blockBalance(const char *text);
 
+/* Affichage (screen.c) : codes couleur ANSI (rouge / orange), messages d'erreur, accueil, invite, saisie. */
 /* ---------- affichage ---------- */
 #define TINT_OFF    "\033[0m"
 #define TINT_STRONG "\033[1m"

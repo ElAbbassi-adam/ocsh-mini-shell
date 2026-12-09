@@ -1,5 +1,12 @@
 /* screen.c : couleurs, messages, aide, invite et saisie au clavier. */
 #include "shell.h"
+/*
+ * Compilation avec la bibliothèque readline (make simple / -DUSE_READLINE) :
+ * historique avec les flèches et complétion avec Tab. Sans elle, une lecture
+ * simple avec getline est utilisée (voir askLine). Les codes \001 et \002
+ * entourent les séquences de couleur pour que readline ne les compte pas dans
+ * la largeur de l'invite.
+ */
 #ifdef USE_READLINE
 #include <readline/history.h>
 #include <readline/readline.h>
@@ -11,22 +18,28 @@
 #define HIDE_CLOSE ""
 #endif
 
+/* Commandes d'ocsh : servent à la complétion avec Tab et aux suggestions « vouliez-vous dire ». */
 static const char *ownWords[] = {
 	"go", "path", "say", "past", "osinfo", "info", "quit", "export", "jobs", "fg", "bg",
 	"list", "show", "copy", "move", "del", "newdir", "newfile", "if", "while", "for", NULL
 };
 
+/* Commandes système courantes : utilisées seulement pour deviner une faute de frappe. */
 static const char *systemWords[] = {
 	"ls", "cat", "cp", "mv", "rm", "mkdir", "touch", "grep", "sort", "head", "tail", "wc",
 	"echo", "sleep", "find", "diff", "pwd", "clear", "man", "nano", "vim", "gcc", "make", NULL
 };
 
-/* Pas de couleur dans un fichier ou un pipe. */
+/*
+ * Renvoie le code couleur ANSI seulement si la sortie est un terminal ; sinon une
+ * chaîne vide. Ainsi « say hi > f.txt » n'écrit pas de caractères parasites dans f.txt.
+ */
 const char *tint(const char *code)
 {
 	return isatty(STDOUT_FILENO) ? code : "";
 }
 
+/* Affiche un message d'erreur formaté (comme printf) sur stderr, en rouge si c'est un terminal. */
 void complain(const char *pattern, ...)
 {
 	int     shade = isatty(STDERR_FILENO);
@@ -39,17 +52,24 @@ void complain(const char *pattern, ...)
 	fprintf(stderr, "%s\n", shade ? TINT_OFF : "");
 }
 
+/* Message d'erreur suivi de la cause système lue dans errno (strerror), ex. « f.txt : No such file ». */
 void complainSystem(const char *origin)
 {
 	complain("%s : %s", origin, strerror(errno));
 }
 
+/* Minimum de deux entiers. */
 static int smallest(int a, int b)
 {
 	return a < b ? a : b;
 }
 
-/* Distance d'édition (avec inversion de deux lettres), calculée sur trois lignes. */
+/*
+ * Distance d'édition entre deux mots : nombre minimal de suppressions, insertions,
+ * substitutions ou inversions de deux lettres voisines pour passer de l'un à l'autre.
+ * Exemple : « gi » -> « go » = 1 ; « sl » -> « ls » = 1 (inversion).
+ * Seules trois lignes de la grille sont gardées en mémoire. Mots de plus de 30 lettres : 99.
+ */
 static int editGap(const char *left, const char *right)
 {
 	int  grid[3][32];
@@ -79,6 +99,7 @@ static int editGap(const char *left, const char *right)
 	return grid[n % 3][m];
 }
 
+/* Parcourt une liste de mots et retient celui dont la distance au mot tapé est la plus faible. */
 static void closest(const char *typed, const char **pool, const char **winner, int *score)
 {
 	for (; *pool; pool++)
@@ -93,6 +114,11 @@ static void closest(const char *typed, const char **pool, const char **winner, i
 	}
 }
 
+/*
+ * Message « commande inconnue » avec suggestion (appelée par becomeSegment si execvp
+ * échoue avec ENOENT). On ne propose un mot que s'il est assez proche :
+ * distance 1 pour les mots de 3 lettres ou moins, 2 au maximum pour les autres.
+ */
 void reportUnknown(const char *typed)
 {
 	const char *guess = NULL;
@@ -106,6 +132,7 @@ void reportUnknown(const char *typed)
 		complain("« %s » est inconnue", typed);
 }
 
+/* Pause de ms millisecondes (nanosleep) après avoir vidé l'affichage, pour l'animation. */
 static void waitMs(long ms)
 {
 	struct timespec delay = { 0, ms * 1000 * 1000 };
@@ -114,13 +141,16 @@ static void waitMs(long ms)
 	nanosleep(&delay, NULL);
 }
 
-/* ---------- ouverture façon Tetris ---------- */
+/*
+ * Animation de démarrage façon Tetris : les pièces tombent et composent le mot « ocsh ».
+ * Pure décoration : elle n'utilise aucun mécanisme du cours.
+ */
 #define WELL_HEAD 5                       /* lignes libres au-dessus du logo */
 #define LOGO_ROWS 5
 #define LOGO_COLS 15
 #define WELL_ROWS (WELL_HEAD + LOGO_ROWS)
 
-/* Chaque lettre majuscule désigne une pièce ; le logo final écrit "ocsh". */
+/* Plan du logo : chaque lettre A..L désigne une pièce, « . » une case vide. */
 static const char *blueprint[LOGO_ROWS] = {
 	"AAB DDD GGG J..",
 	"A.B E.. G.. J..",
@@ -129,9 +159,10 @@ static const char *blueprint[LOGO_ROWS] = {
 	"CCC EFF III K.L"
 };
 
-/* Ordre de chute : les pièces du bas d'abord. */
+/* Ordre de chute : les pièces du bas d'abord, pour que chacune se pose sur les précédentes. */
 static const char dropOrder[] = "CFIKBEHLADGJ";
 
+/* Couleur (code 256 couleurs) d'une pièce, dans les rouges et oranges. */
 static int pieceTint(char piece)
 {
 	static const int shades[] = { 196, 208, 220, 202, 214, 203 };
@@ -139,7 +170,11 @@ static int pieceTint(char piece)
 	return shades[(piece - 'A') % 6];
 }
 
-/* Dessine la zone de chute : pièces déjà posées, plus la pièce qui tombe, décalée de lift lignes. */
+/*
+ * Dessine la zone de chute : les pièces déjà posées (landed), plus la pièce en
+ * train de tomber (falling), décalée de « lift » lignes vers le haut. « flash » dessine
+ * tout en blanc pour l'éclair final ; « first » = première ligne à dessiner.
+ */
 static void drawWell(const char *landed, char falling, int lift, int flash, int first)
 {
 	for (int row = first; row < WELL_ROWS; row++)
@@ -165,6 +200,7 @@ static void drawWell(const char *landed, char falling, int lift, int flash, int 
 	}
 }
 
+/* Remonte le curseur de WELL_ROWS lignes (\033[nA), redessine par-dessus, puis attend ms. */
 static void redrawWell(const char *landed, char falling, int lift, int flash, long ms)
 {
 	printf("\033[%dA", WELL_ROWS);         /* remonte en haut de la zone de chute */
@@ -172,6 +208,10 @@ static void redrawWell(const char *landed, char falling, int lift, int flash, lo
 	waitMs(ms);
 }
 
+/*
+ * Joue l'animation : curseur caché (\033[?25l), chaque pièce descend ligne par ligne
+ * puis se pose, éclair final, effacement de la zone, et il ne reste que le logo.
+ */
 static void playTetris(void)
 {
 	char landed[sizeof dropOrder] = "";
@@ -202,6 +242,7 @@ static void playTetris(void)
 	fputs("\033[?25h", stdout);
 }
 
+/* Écran de démarrage : animation, présentation et rappel des commandes info / quit. Rien si la sortie n'est pas un terminal. */
 void showWelcome(void)
 {
 	if (!isatty(STDOUT_FILENO))
@@ -219,6 +260,7 @@ void showWelcome(void)
 	       TINT_ORANGE, TINT_OFF, TINT_ORANGE, TINT_OFF);
 }
 
+/* Commande « info » : tableau d'aide en quatre sections (se déplacer, fichiers, combiner, programmer). */
 void showManual(void)
 {
 	static const char *sheet[][2] = {
@@ -262,6 +304,7 @@ void showManual(void)
 	printf("  ╰─\n\n");
 }
 
+/* Ajoute un texte coloré à l'invite, avec les marqueurs qui masquent la couleur à readline. */
 static void paintInto(TextBuf *buf, const char *colour, const char *text)
 {
 	int shade = g_shell.isInteractive && isatty(STDOUT_FILENO);
@@ -277,7 +320,12 @@ static void paintInto(TextBuf *buf, const char *colour, const char *text)
 		bufAppend(buf, HIDE_OPEN TINT_OFF HIDE_CLOSE);
 }
 
-/* Invite : [✘ code] [durée] ocsh ◆ dossier » */
+/*
+ * Construit l'invite : [✘ code] [⧗ durée] ocsh ◆ dossier »
+ *   - ✘ code    : si la dernière commande a échoué (sauf Ctrl+Z, code 148)
+ *   - ⧗ durée   : si elle a duré au moins 1 seconde
+ *   - dossier   : relatif au dossier de lancement, absent s'il est identique
+ */
 void buildPrompt(char *target, size_t size, double elapsed, int showMarks)
 {
 	TextBuf line;
@@ -316,7 +364,11 @@ void buildPrompt(char *target, size_t size, double elapsed, int showMarks)
 	free(line.data);
 }
 
-/* Lit une ligne ; renvoie NULL à la fin de l'entrée. À libérer avec free. */
+/*
+ * Lit une ligne au clavier ; renvoie NULL à la fin de l'entrée (Ctrl+D).
+ * Avec readline : historique (flèches) et édition. Sinon : getline simple.
+ * La chaîne renvoyée est allouée : l'appelant doit la libérer avec free.
+ */
 char *askLine(const char *prompt)
 {
 #ifdef USE_READLINE
@@ -344,6 +396,7 @@ char *askLine(const char *prompt)
 }
 
 #ifdef USE_READLINE
+/* Générateur de complétion : renvoie, un par un, les mots de ownWords qui commencent par stem. */
 static char *proposeWord(const char *stem, int again)
 {
 	static int    index;
@@ -364,7 +417,11 @@ static char *proposeWord(const char *stem, int again)
 	return NULL;
 }
 
-/* Tab complète une commande en début d'instruction, sinon un nom de fichier. */
+/*
+ * Appelée par readline quand on tape Tab. En début d'instruction (début de ligne,
+ * après ; ( ` ou ->) on complète avec les commandes d'ocsh ; ailleurs, en renvoyant NULL,
+ * readline complète des noms de fichiers.
+ */
 static char **onTab(const char *stem, int from, int to)
 {
 	int back = from - 1;
@@ -379,6 +436,7 @@ static char **onTab(const char *stem, int from, int to)
 }
 #endif
 
+/* Branche onTab sur readline (sans effet si ocsh est compilé sans readline). */
 void setupCompletion(void)
 {
 #ifdef USE_READLINE
